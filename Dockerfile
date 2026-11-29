@@ -28,4 +28,4 @@ RUN chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
 # Render injects $PORT; configure Apache to listen on it
-CMD sh -c 'sed -i "s/80/${PORT:-80}/g" /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf && php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan migrate --force && apache2-foreground'
+CMD sh -c 'sed -i "s/80/${PORT:-80}/g" /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf && php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan migrate --force && if [ "$(php artisan tinker --execute="echo App\Models\User::count();" 2>/dev/null | tr -d "[:space:]")" = "0" ]; then php artisan db:seed --class=DemoSeeder --force; fi && apache2-foreground'
