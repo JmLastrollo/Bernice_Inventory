@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up():void { Schema::create('stock_out_items',function(Blueprint $t){$t->id();$t->foreignId('stock_out_id')->constrained()->cascadeOnDelete();$t->foreignId('product_id')->constrained()->restrictOnDelete();$t->decimal('quantity',12,2);$t->decimal('unit_cost',12,2);$t->decimal('subtotal_sales',14,2);$t->decimal('subtotal_cost',14,2);$t->decimal('gross_profit',14,2);$t->timestamps();}); } public function down():void{Schema::dropIfExists('stock_out_items');} };
