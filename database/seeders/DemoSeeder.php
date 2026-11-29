@@ -21,7 +21,7 @@ class DemoSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+        \Illuminate\Support\Facades\Schema::disableForeignKeyConstraints();
         AuditLog::truncate();
         Expense::truncate();
         StockOutItem::truncate();
@@ -31,7 +31,7 @@ class DemoSeeder extends Seeder
         Product::truncate();
         Category::truncate();
         User::truncate();
-        DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+        \Illuminate\Support\Facades\Schema::enableForeignKeyConstraints();
 
         // ── Users ──────────────────────────────────────────────────────────────
         $user = User::create([
